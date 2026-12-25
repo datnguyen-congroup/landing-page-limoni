@@ -186,12 +186,8 @@ function T(vi, en) { return LIMONI_EN ? en : vi; }
     cform.addEventListener('submit', function (e) {
       e.preventDefault();
       cnote.classList.remove('error');
-      var name = document.getElementById('cName');
-      var email = document.getElementById('cEmail');
       var problem = null;
-      if (!name.value.trim()) problem = [name, T('Vui lòng nhập họ và tên.', 'Please enter your full name.')];
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) problem = [email, T('Email chưa đúng định dạng, ví dụ: ten@email.com.', 'Please enter a valid email, e.g. name@email.com.')];
-      else if (!cin.value || !cout.value) problem = [cin.value ? cout : cin, T('Vui lòng chọn ngày nhận phòng và trả phòng.', 'Please choose your check-in and check-out dates.')];
+      if (!cin.value || !cout.value) problem = [cin.value ? cout : cin, T('Vui lòng chọn ngày nhận phòng và trả phòng.', 'Please choose your check-in and check-out dates.')];
       else if (cout.value <= cin.value) problem = [cout, T('Ngày trả phòng phải sau ngày nhận phòng.', 'Check-out must be after check-in.')];
       if (problem) {
         cnote.classList.add('error');
